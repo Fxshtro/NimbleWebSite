@@ -4,7 +4,7 @@
 import { motion, useScroll } from "framer-motion";
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useLenis } from "@studio-freight/react-lenis";
+import { useLenis } from "lenis/react";
 import { smoothScrollTo } from "@/app/utils/landing/scroll";
 import { buttonHoverAnimation } from "@/app/utils/landing/animations";
 import { useAuth } from "@/app/context/AuthContext";

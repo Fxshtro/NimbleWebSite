@@ -17,7 +17,7 @@ export function AppHeader() {
       if (!user) return;
       try {
         const { apiClient } = await import('@/app/lib/api');
-        const profile = await apiClient.get<any>('/auth/profile/');
+        const profile = await apiClient.get<any>('/auth/profile');
         setIsSuperuser(profile.is_superuser || false);
       } catch (err) {
       }

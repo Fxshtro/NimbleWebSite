@@ -40,7 +40,7 @@ export async function getBlocks(category?: string, isActive?: boolean): Promise<
   if (isActive !== undefined) params.append('is_active', String(isActive));
   
   const query = params.toString();
-  const url = query ? `/blocks/?${query}` : '/blocks/';
+  const url = query ? `/blocks?${query}` : '/blocks';
   const result = await apiClient.get<any>(url);
   
   if (result && typeof result === 'object') {
@@ -56,18 +56,18 @@ export async function getBlocks(category?: string, isActive?: boolean): Promise<
 }
 
 export async function getBlock(id: number): Promise<CustomBlock> {
-  return apiClient.get<CustomBlock>(`/blocks/${id}/`);
+  return apiClient.get<CustomBlock>(`/blocks/${id}`);
 }
 
 export async function createBlock(block: Omit<CustomBlock, 'id' | 'created_by' | 'created_at' | 'updated_at'>): Promise<CustomBlock> {
-  return apiClient.post<CustomBlock>('/blocks/', block);
+  return apiClient.post<CustomBlock>('/blocks', block);
 }
 
 export async function updateBlock(id: number, block: Partial<CustomBlock>): Promise<CustomBlock> {
-  return apiClient.patch<CustomBlock>(`/blocks/${id}/`, block);
+  return apiClient.patch<CustomBlock>(`/blocks/${id}`, block);
 }
 
 export async function deleteBlock(id: number): Promise<void> {
-  return apiClient.delete<void>(`/blocks/${id}/`);
+  return apiClient.delete<void>(`/blocks/${id}`);
 }
 

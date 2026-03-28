@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useLenis } from "@studio-freight/react-lenis";
+import { useLenis } from "lenis/react";
 import { AnimatedHeader } from "./components/landing/AnimatedHeader";
 import { AnimatedSection } from "./components/landing/AnimatedSection";
 import { BackgroundGrid } from "./components/landing/BackgroundGrid";

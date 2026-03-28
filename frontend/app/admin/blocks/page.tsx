@@ -32,7 +32,7 @@ export default function BlocksAdminPage() {
   // Проверка прав суперпользователя
   const checkSuperuser = async () => {
     try {
-      const profile = await apiClient.get<any>('/auth/profile/');
+      const profile = await apiClient.get<any>('/auth/profile');
       setIsSuperuser(profile.is_superuser || false);
     } catch (err) {
       console.error('Ошибка проверки прав:', err);

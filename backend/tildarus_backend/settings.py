@@ -23,6 +23,8 @@ DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '*']
 
+APPEND_SLASH = False
+
 
 # Application definition
 
@@ -190,6 +192,12 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
 ]
+_extra_cors = os.getenv("CORS_ALLOWED_ORIGINS", "").strip()
+if _extra_cors:
+    for _origin in _extra_cors.split(","):
+        _o = _origin.strip()
+        if _o and _o not in CORS_ALLOWED_ORIGINS:
+            CORS_ALLOWED_ORIGINS.append(_o)
 
 CORS_ALLOW_CREDENTIALS = True
 

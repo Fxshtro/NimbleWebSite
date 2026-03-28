@@ -13,6 +13,9 @@ RUN if [ -f pnpm-lock.yaml ]; then \
 
 COPY . .
 
+ARG BACKEND_INTERNAL_URL=http://backend:8000
+ENV BACKEND_INTERNAL_URL=$BACKEND_INTERNAL_URL
+
 RUN npm run build
 
 FROM node:20-alpine AS runner

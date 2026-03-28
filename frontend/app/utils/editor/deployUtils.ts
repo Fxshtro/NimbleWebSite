@@ -372,7 +372,7 @@ export async function deployToVPS(
       formData.append('project_id', params.projectId.toString());
     }
     
-    const response = await apiClient.post('/deploy/', formData) as {
+    const response = await apiClient.post('/deploy', formData) as {
       success: boolean;
       message: string;
       url?: string;

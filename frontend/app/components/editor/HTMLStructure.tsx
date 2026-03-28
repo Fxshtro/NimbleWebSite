@@ -1,7 +1,14 @@
 // Панель отображения HTML структуры элементов
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactElement,
+} from "react";
 
 interface HTMLStructureProps {
   editor: any;
@@ -124,7 +131,7 @@ export function HTMLStructure({ editor }: HTMLStructureProps) {
     setSelectedId(component.getId());
   };
 
-  const toggleExpand = (nodeId: string, e: React.MouseEvent) => {
+  const toggleExpand = (nodeId: string, e: MouseEvent) => {
     e.stopPropagation();
     setExpandedNodes((prev) => {
       const newSet = new Set(prev);
@@ -137,7 +144,7 @@ export function HTMLStructure({ editor }: HTMLStructureProps) {
     });
   };
 
-  const handleDoubleClick = (node: ComponentNode, e: React.MouseEvent) => {
+  const handleDoubleClick = (node: ComponentNode, e: MouseEvent) => {
     e.stopPropagation();
     setEditingId(node.id);
     setEditingValue(node.name);
@@ -164,7 +171,7 @@ export function HTMLStructure({ editor }: HTMLStructureProps) {
     setEditingValue("");
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent, node: ComponentNode) => {
+  const handleKeyDown = (e: KeyboardEvent, node: ComponentNode) => {
     if (e.key === "Enter") {
       e.preventDefault();
       handleNameSave(node);
@@ -174,7 +181,7 @@ export function HTMLStructure({ editor }: HTMLStructureProps) {
     }
   };
 
-  const renderNode = (node: ComponentNode, level: number = 0): JSX.Element => {
+  const renderNode = (node: ComponentNode, level: number = 0): ReactElement => {
     const isSelected = selectedId === node.id;
     const hasChildren = node.children.length > 0;
     const isExpanded = expandedNodes.has(node.id);

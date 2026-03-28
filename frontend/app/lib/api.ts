@@ -1,4 +1,16 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
+function getApiBaseUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_API_URL?.trim();
+  if (explicit) {
+    return explicit.replace(/\/$/, "");
+  }
+  if (typeof window !== "undefined") {
+    return "/api";
+  }
+  const internal = (
+    process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000"
+  ).replace(/\/$/, "");
+  return `${internal}/api`;
+}
 
 export interface ApiError {
   message: string;
@@ -6,10 +18,16 @@ export interface ApiError {
 }
 
 export class ApiClient {
-  private baseURL: string;
+  private readonly overrideBase?: string;
 
-  constructor(baseURL: string = API_BASE_URL) {
-    this.baseURL = baseURL;
+  constructor(baseURL?: string) {
+    this.overrideBase = baseURL?.trim()
+      ? baseURL.replace(/\/$/, "")
+      : undefined;
+  }
+
+  private resolveBase(): string {
+    return this.overrideBase ?? getApiBaseUrl();
   }
 
   private async request<T>(
@@ -17,7 +35,7 @@ export class ApiClient {
     options: RequestInit = {},
     data?: unknown
   ): Promise<T> {
-    const url = `${this.baseURL}${endpoint}`;
+    const url = `${this.resolveBase()}${endpoint}`;
     const accessToken = typeof window !== 'undefined' 
       ? localStorage.getItem('access_token') 
       : null;
@@ -55,7 +73,7 @@ export class ApiClient {
     try {
       const response = await fetch(url, {
         ...options,
-        method: options.method || 'GET',
+        method: options.method || "GET",
         headers,
         body,
       });
@@ -75,11 +93,30 @@ export class ApiClient {
 
       return data;
     } catch (error) {
-      if (error instanceof Error && 'message' in error) {
+      if (
+        error !== null &&
+        typeof error === "object" &&
+        "message" in error &&
+        !(error instanceof Error)
+      ) {
+        throw error as ApiError;
+      }
+      if (error instanceof Error) {
+        const msg = error.message.toLowerCase();
+        if (
+          msg.includes("failed to fetch") ||
+          msg.includes("networkerror") ||
+          error.name === "TypeError"
+        ) {
+          throw {
+            message:
+              "Не удалось связаться с сервером. Проверьте, что API запущен и доступен.",
+          } as ApiError;
+        }
         throw error;
       }
       throw {
-        message: 'Ошибка сети. Проверьте подключение к интернету.',
+        message: "Ошибка сети. Проверьте подключение к интернету.",
       } as ApiError;
     }
   }

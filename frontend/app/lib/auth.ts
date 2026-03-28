@@ -82,7 +82,7 @@ export function isAuthenticated(): boolean {
 }
 
 export async function register(data: RegisterData): Promise<AuthResponse> {
-  const response = await apiClient.post<AuthResponse>('/auth/register/', data);
+  const response = await apiClient.post<AuthResponse>('/auth/register', data);
   if (response.access && response.refresh) {
     saveTokens({ access: response.access, refresh: response.refresh });
     if (response.user) {
@@ -93,7 +93,7 @@ export async function register(data: RegisterData): Promise<AuthResponse> {
 }
 
 export async function login(credentials: LoginCredentials): Promise<AuthResponse> {
-  const response = await apiClient.post<AuthResponse>('/auth/login/', credentials);
+  const response = await apiClient.post<AuthResponse>('/auth/login', credentials);
   if (response.access && response.refresh) {
     saveTokens({ access: response.access, refresh: response.refresh });
     if (response.user) {
@@ -112,7 +112,7 @@ export async function refreshToken(): Promise<AuthTokens | null> {
   if (!refresh) return null;
 
   try {
-    const response = await apiClient.post<AuthTokens>('/auth/token/refresh/', {
+    const response = await apiClient.post<AuthTokens>('/auth/token/refresh', {
       refresh,
     });
     saveTokens(response);
@@ -124,5 +124,5 @@ export async function refreshToken(): Promise<AuthTokens | null> {
 }
 
 export async function getProfile(): Promise<User> {
-  return apiClient.get<User>('/auth/profile/');
+  return apiClient.get<User>('/auth/profile');
 }

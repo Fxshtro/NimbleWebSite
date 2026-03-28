@@ -45,30 +45,30 @@ export interface CreateProjectData {
 export interface UpdateProjectData extends Partial<CreateProjectData> {}
 
 export async function getUserProjects(): Promise<ProjectListItem[]> {
-  return apiClient.get<ProjectListItem[]>('/projects/');
+  return apiClient.get<ProjectListItem[]>('/projects');
 }
 
 export async function getProject(id: number): Promise<Project> {
-  return apiClient.get<Project>(`/projects/${id}/`);
+  return apiClient.get<Project>(`/projects/${id}`);
 }
 
 export async function createProject(data: CreateProjectData): Promise<Project> {
-  return apiClient.post<Project>('/projects/', data);
+  return apiClient.post<Project>('/projects', data);
 }
 
 export async function updateProject(id: number, data: UpdateProjectData): Promise<Project> {
-  return apiClient.patch<Project>(`/projects/${id}/`, data);
+  return apiClient.patch<Project>(`/projects/${id}`, data);
 }
 
 export async function patchProject(id: number, data: UpdateProjectData): Promise<Project> {
-  return apiClient.patch<Project>(`/projects/${id}/`, data);
+  return apiClient.patch<Project>(`/projects/${id}`, data);
 }
 
 export async function deleteProject(id: number): Promise<void> {
-  return apiClient.delete<void>(`/projects/${id}/`);
+  return apiClient.delete<void>(`/projects/${id}`);
 }
 
 export async function duplicateProject(id: number): Promise<Project> {
-  return apiClient.post<Project>(`/projects/${id}/duplicate/`);
+  return apiClient.post<Project>(`/projects/${id}/duplicate`);
 }
 

@@ -13,11 +13,11 @@ export interface Subscription {
 }
 
 export async function getSubscription(): Promise<Subscription> {
-  return apiClient.get<Subscription>('/auth/subscription/');
+  return apiClient.get<Subscription>('/auth/subscription');
 }
 
 export async function updateSubscription(subscriptionType: 'free' | 'premium'): Promise<Subscription> {
-  return apiClient.post<Subscription>('/auth/subscription/', {
+  return apiClient.post<Subscription>('/auth/subscription', {
     subscription_type: subscriptionType,
   });
 }
