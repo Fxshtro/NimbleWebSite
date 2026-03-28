@@ -185,12 +185,12 @@ Nimble/
 
 ## 🙏 Team
 
-| Area | Name | GitHub |
+| Area | Name | Telegram |
 |------|------|--------|
-| Frontend | Daniil | [@Fxshtro](https://github.com/Fxshtro) |
-| Frontend | Pavel | [@pavelsurron](https://github.com/pavelsurron) |
-| Backend | Arseniy | [@two_ghoul](https://github.com/two_ghoul) |
-| Backend | Grigoriy | [@fofkejsje](https://github.com/fofkejsje) |
+| Frontend | Daniil | [@Fxshtro](https://t.me/Fxshtro) |
+| Frontend | Pavel | [@pavelsurron](https://t.me/pavelsurron) |
+| Backend | Arseniy | [@two_ghoul](https://t.me/two_ghoul) |
+| Backend | Grigoriy | [@fofkejsje](https://t.me/fofkejsje) |
 
 ---
 
@@ -404,12 +404,12 @@ Nimble/
 
 ## 🙏 Команда
 
-| Направление | Имя | GitHub |
+| Направление | Имя | Telegram |
 |-------------|-----|--------|
-| Frontend | Даниил | [@Fxshtro](https://github.com/Fxshtro) |
-| Frontend | Павел | [@pavelsurron](https://github.com/pavelsurron) |
-| Backend | Арсений | [@two_ghoul](https://github.com/two_ghoul) |
-| Backend | Григорий | [@fofkejsje](https://github.com/fofkejsje) |
+| Frontend | Даниил | [@Fxshtro](https://t.me/Fxshtro) |
+| Frontend | Павел | [@pavelsurron](https://t.me/pavelsurron) |
+| Backend | Арсений | [@two_ghoul](https://t.me/two_ghoul) |
+| Backend | Григорий | [@fofkejsje](https://t.me/fofkejsje) |
 
 ---
 
